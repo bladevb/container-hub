@@ -1,0 +1,52 @@
+{% extends "main.html" %}
+
+{% block custom_header %}
+    {% assets "volume_js" %}
+        <script src="{{ ASSET_URL }}" defer></script>
+    {% endassets %}
+{% endblock %}
+
+{% block content %}
+    {% if volume %}
+        <!-- General Info Block -->
+        <div class="content-card">
+            <div class="title">
+                <h3>{{ volume['Name'] }}</h3>
+                <div class="actions disable-on-load">
+                    <div>
+                        <a class="delete-btn" data-id="{{ volume['Name'] }}">
+                            {% include 'icons/delete.svg' %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <p><strong>Driver:</strong> {{ volume['Driver'] }}</p>
+            <p><strong>Created At:</strong> {{ format_docker_timestamp(volume['CreatedAt']) }}</p>
+            <p><strong>Mountpoint:</strong> {{ volume['Mountpoint'] }}</p>
+            <p><strong>Scope:</strong> {{ volume['Scope'] }}</p>
+        </div>
+
+        <!-- Labels Block -->
+        <div class="content-card">
+            <h3>Labels</h3>
+            {% if volume['Labels'] and volume['Labels']|length > 0 %}
+                <div class="table-box">
+                    <table>
+                        <tbody>
+                            {% for key, value in volume['Labels'].items() %}
+                            <tr>
+                                <td><strong>{{ key }}</strong></td>
+                                <td>{{ value }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No labels found.</p>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>No volume information available.</p>
+    {% endif %}
+{% endblock %}

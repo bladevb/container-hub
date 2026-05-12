@@ -1,0 +1,48 @@
+.role-list {
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.role-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-role {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1rem;
+}
+
+#role-edit-top-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#view-role {
+    table-layout: fixed;
+}
+
+input[type="submit"] {
+    margin-top: 0;
+}
+
+.personal-settings-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.personal-settings-table td:first-child {
+    width: 10rem;
+    white-space: nowrap;
+    padding-right: 1rem;
+    vertical-align: middle;
+}
+
+.personal-settings-table td:last-child {
+    width: auto;
+}

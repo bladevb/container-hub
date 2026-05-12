@@ -1,0 +1,35 @@
+{% extends "main.html" %}
+{% from 'box-top-panel-macros.html' import box_top_panel %}
+
+{% block content %}
+<div class="content-box">
+    {% set extra_buttons %}
+        {% if current_user.has_permission(Permissions.ROLE_ADD) %}
+            <a href="{{ url_for('user.add_role') }}" title="Add Role">
+                {% include 'icons/add.svg' %}  
+            </a>
+        {% endif %}  
+    {% endset %}
+    {{ box_top_panel(extra_buttons) }}
+    <div class="table-box">
+        <table id="roles-table">
+            <thead>
+                <tr>
+                    <th data-sort="roles">Role</th>
+                    <th data-sort="users">Users</th>
+                    <th data-sort="created_at">Created at</th>
+                </tr>
+            </thead>
+            <tbody id="roles-list">
+                {% for role in roles %}
+                    <tr>
+                        <td><a href="{{ url_for('user.view_role', id=role.id) }}">{{ role.name }}</a></td>
+                        <td>{{ role.get_user_count() }}</td>
+                        <td>{{ common.format_unix_timestamp(role.created_at) }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>        
+    </div>
+</div>
+{% endblock %}

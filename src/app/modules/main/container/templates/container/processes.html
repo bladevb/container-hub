@@ -1,0 +1,31 @@
+{% extends "main.html" %}
+{% from 'box-top-panel-macros.html' import box_top_panel %}
+
+{% block custom_header %}
+{% endblock %}
+
+{% block content %}
+<div class="content-box">
+    {{ box_top_panel() }}
+    <div class="table-box">
+        <table id="process-table">
+            <thead>
+                <tr>
+                    {% for title in processes['Titles'] %}
+                        <th data-sort="{{ title }}">{{ title }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody id="process-list">
+                {% for process in processes['Processes'] %}
+                <tr>
+                    {% for value in process %}
+                        <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

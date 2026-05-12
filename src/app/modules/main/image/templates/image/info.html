@@ -1,0 +1,88 @@
+{% extends "main.html" %}
+
+{% block custom_header %}
+    {% assets "image_js" %}
+        <script src="{{ ASSET_URL }}" defer></script>
+    {% endassets %}
+{% endblock %}
+
+{% block content %}
+    {% if image %}
+        <!-- General Info Block -->
+        <div class="content-card">
+            <div class="title">
+                <h3>{{ image.repo_tags[0] }}</h3>
+                <div class="actions disable-on-load">
+                    <div>
+                        <a class="delete-btn" data-id="{{ image.general_info.id }}" title="Delete Image">
+                            {% include 'icons/delete.svg' %}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <p><strong>Architecture:</strong> {{ image.general_info.architecture }}</p>
+            {% if image.general_info.docker_version != "unknown" %}
+                <p><strong>Docker Version:</strong> {{ image.general_info.docker_version }}</p>
+            {% endif %}            
+            <p><strong>OS:</strong> {{ image.general_info.os }}</p>
+            <p><strong>Created At:</strong> {{ image.general_info.created_at }}</p>
+            <p><strong>Size:</strong> {{ image.general_info.size }} MB</p>
+            <p><strong>Command:</strong> {{ image.cmd }}</p>
+            <p><strong>Entrypoint:</strong> {{ image.entrypoint }}</p>
+            {% if image.general_info.author %}
+                <p><strong>Author:</strong> {{ image.general_info.author }}</p>
+            {% else %}
+                <p><strong>Author:</strong> -</p>
+            {% endif %}
+            
+            {% if image.general_info.comment %}
+                <p><strong>Comment:</strong> {{ image.general_info.comment }}</p>
+            {% else %}
+                <p><strong>Comment:</strong> -</p>
+            {% endif %}
+        </div>
+
+        <!-- ENV & Labels Block -->
+        <div class="content-card">
+            <h3>Environment Variables</h3>
+            {% if image.env_vars %}
+                <div class="table-box">
+                    <table>
+                        <tbody>
+                            {% for env in image.env_vars %}
+                            <tr>
+                                <td><strong>{{ env.split('=', 1)[0] }}</strong></td>
+                                <td>{{ env.split('=', 1)[1] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No environment variables found.</p>
+            {% endif %}
+        </div>
+
+        <!-- Labels Block -->
+        <div class="content-card">
+            <h3>Labels</h3>
+            {% if image.labels %}
+                <div class="table-box">
+                    <table>
+                        <tbody>
+                            {% for key, value in image.labels.items() %}
+                            <tr>
+                                <td><strong>{{ key }}</strong></td>
+                                <td>{{ value }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No labels found.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

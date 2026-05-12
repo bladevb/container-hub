@@ -1,0 +1,262 @@
+.icons * {
+    color: var(--text-color);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: all 0.3s ease;
+}
+
+/* Profile menu */
+
+/* User */
+#user-icon:hover {
+    cursor: pointer;
+}
+
+/* Logout */
+#logout-icon:hover #arrow {
+    transform: translateX(2px);
+}
+
+/* Spinner */
+.loading-spinner.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Nav menu */
+
+/* Burger */
+#menu-toggle:hover #burger-icon rect:nth-child(1) {
+    transform: translateY(-1px);
+}
+
+#menu-toggle:hover #burger-icon rect:nth-child(3) {
+    transform: translateY(1px);
+}
+
+/* Containers */
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #containers-icon rect:nth-child(1) {
+    transform: translate(-1px, -1px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #containers-icon rect:nth-child(2) {
+    transform: translate(1px, -1px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #containers-icon rect:nth-child(3) {
+    transform: translate(-1px, 1px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #containers-icon rect:nth-child(4) {
+    transform: translate(1px, 1px);
+}
+
+/* Images */
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #images-icon #sun {
+    cx: 16;
+    cy: 9;
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #images-icon #mountains {
+    transform: translateY(2px);
+}
+
+/* Volumes */
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #volume-icon rect:nth-child(1) {
+    transform: translateY(-1px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #volume-icon rect:nth-child(2) {
+    height: 6px;
+    transform: translateY(-1px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #volume-icon rect:nth-child(3) {
+    transform: translateY(1px);
+}
+
+/* Networks */
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #networks-icon path:nth-child(1) {
+    transform: translateY(-2px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #networks-icon path:nth-child(2) {
+    transform: translateY(-1px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #networks-icon path:nth-child(3) {
+    transform: translateY(-0.5px);
+}
+
+/* Settings */
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #settings-icon path {
+    transform: rotate(45deg);
+}
+
+/* Users */
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #users-icon #user-1,
+.actions a:hover #user-add-icon #user-1 {
+    transform: translateX(-1px);
+}
+
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #users-icon #user-2,
+.actions a:hover #user-add-icon #plus-sign {
+    transform: translateX(1px);
+}
+
+.actions a:hover svg *,
+#logout-icon:hover #arrow,
+#clear-icon:hover *,
+#prune-icon:hover *,
+#settings-sliders-icon:hover *,
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #settings-icon *,
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #networks-icon *,
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #containers-icon *,
+:is(.nav-menu li a:hover, .nav-menu li.active a, .buttons a:hover) #users-icon * {
+    transition: all 0.3s cubic-bezier(0.33, 2.2, 0.6, 1);
+}
+
+/* Actions */
+
+.actions a:hover,
+a.action:hover {
+    background-color: var(--bg-color-darker);
+    transition: all 0.3s ease;
+}
+
+.actions a:hover #start-icon *,
+.actions a:hover #stop-icon *,
+.actions a:hover #add-icon * {
+    transform: scale(1.1) !important;
+}
+
+/* Resfresh */
+#restart-icon:hover g,
+.settings-revert-icon:hover #revert-icon g {
+    transform: rotate(30deg);
+}
+
+#revert-icon {
+    width: 100%;
+}
+
+/* Delete */
+#delete-icon:hover {
+    stroke: var(--error-bg);
+}
+#delete-icon:hover #cap {
+    transform: translateY(-2px) translateX(2px) rotate(20deg);
+}
+
+/* Logs */
+#logs-icon #signal {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+}
+#logs-icon:hover #signal {
+    stroke-dashoffset: 0;
+    transform: rotate(-30deg);
+}
+
+#logs-icon:hover #magnifier {
+    transform: rotate(30deg);
+}
+
+/* Terminal */
+#terminal-icon:hover polyline {
+    transform: translateX(1px);
+}
+
+#terminal-icon:hover line {
+    transform: translateX(-1px);
+}
+
+/* Processes */
+#processes-icon:hover #text rect:nth-child(1) {
+    transform: translateY(-1px);
+}
+
+#processes-icon:hover #text rect:nth-child(3) {
+    transform: translateY(1px);
+}
+
+#roles-icon:hover #text {
+    transform: translateX(-6px);
+}
+
+#roles-icon:hover #text rect {
+    width: 12px;
+}
+
+#roles-icon:hover #person {
+    opacity: 0;
+}
+
+/* DND */
+#dnd-icon:hover line {
+    transform: rotate(180deg);
+}
+
+/* Save */
+#save-icon:hover {
+    stroke: var(--accent-color);
+}
+
+#save-icon:hover polyline:first-child {
+    transform: rotate(180deg);
+}
+
+#save-icon:hover polyline:last-child {
+    transform: rotate(-180deg);
+}
+
+/* Clear */
+#clear-icon *{
+    color: gray;
+}
+
+#clear-icon:hover * {
+    stroke: var(--error-bg);
+}
+#clear-icon:hover *:first-child {
+    transform: rotate(90deg);
+}
+
+#clear-icon:hover *:last-child {
+    transform: rotate(-90deg);
+}
+
+/* Settings Sliders */
+#settings-sliders-icon:hover #slider-1 {
+    cx: 16;
+}
+#settings-sliders-icon:hover #slider-2 {
+    cx: 8;
+}
+
+/* Prune & Wrench*/
+
+@keyframes brush-wiggle {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(-6deg); }
+    50% { transform: rotate(6deg); }
+    80% { transform: rotate(-4deg); }
+    100% { transform: rotate(0deg); }
+}
+
+#prune-icon #brush,
+#settings-icon #wrench {
+    transform-origin: 12px 9px;
+    transition: filter 0.3s;
+}
+
+#prune-icon:hover #brush,
+#settings-icon:hover #wrench {
+    animation: brush-wiggle 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}

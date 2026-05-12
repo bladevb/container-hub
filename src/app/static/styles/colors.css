@@ -1,0 +1,129 @@
+:root {
+    /* Base colors */
+    --accent-dark: #66bfff;
+    --accent-dark-darken: #33aaff;
+    --accent-light: #0077ff;
+    --accent-light-darken: #3392FF;
+    
+    --success: #28a745;
+    --error: #f44336;
+    --status-text: #ffffff;
+
+    --border-color: #2b303b;
+    
+    /* Dark theme */
+    --bg-dark: #121212;
+    --bg-box-dark: #282828;
+    --bg-transparent-dark: rgba(0, 0, 0, 0.4);
+    --text-dark: #f5f5f5;
+    
+    /* Light theme */
+    --bg-light: #f5f5f5;
+    --bg-darker-light: #d3d3d3;
+    --bg-transparent-light: rgba(255, 255, 255, 0.4);
+    --text-light: #333;
+    
+    /* Mixed dark theme */
+    --bg-mixed: #1b1f26;
+    --bg-box-mixed: #30343a;
+}
+
+/* System theme - respects OS preference */
+@media (prefers-color-scheme: dark) {
+    body.system {
+        --bg-color: var(--bg-dark);
+        --bg-color-darker: var(--bg-dark);
+        --bg-color-box: var(--bg-box-dark);
+        --bg-color-transparent: var(--bg-transparent-dark);
+        --text-color: var(--text-dark);
+        --accent-color: var(--accent-dark);
+        --accent-color-darken: var(--accent-dark-darken);
+        --info-bg: var(--accent-dark);
+
+        /* Custom select colors */
+        --ss-primary-color: var(--accent-color) !important;
+        --ss-border-color: var(--border-color) !important;
+        --ss-bg-color: var(--bg-color) !important;
+        --ss-font-color: var(--text-color) !important;
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    body.system {
+        --bg-color: var(--bg-light);
+        --bg-color-darker: var(--bg-darker-light);
+        --bg-color-box: var(--bg-light);
+        --bg-color-transparent: var(--bg-transparent-light);
+        --text-color: var(--text-light);
+        --accent-color: var(--accent-light);
+        --accent-color-darken: var(--accent-light-darken);
+        --info-bg: var(--accent-light);
+
+        /* Custom select colors */
+        --ss-primary-color: var(--accent-color) !important;
+        --ss-border-color: var(--border-color) !important;
+        --ss-bg-color: var(--bg-color) !important;
+        --ss-font-color: var(--text-color) !important;
+    }
+}
+
+/* Manual theme overrides */
+body.light {
+    --bg-color: var(--bg-light);
+    --bg-color-darker: var(--bg-darker-light);
+    --bg-color-box: var(--bg-light);
+    --bg-color-transparent: var(--bg-transparent-light);
+    --text-color: var(--text-light);
+    --accent-color: var(--accent-light);
+    --accent-color-darken: var(--accent-light-darken);
+    --info-bg: var(--accent-light);
+
+    /* Custom select colors */
+    --ss-primary-color: var(--accent-color) !important;
+    --ss-border-color: var(--border-color) !important;
+    --ss-bg-color: var(--bg-color) !important;
+    --ss-font-color: var(--text-color) !important;
+}
+
+body.dark {
+    --bg-color: var(--bg-dark);
+    --bg-color-darker: var(--bg-dark);
+    --bg-color-box: var(--bg-box-dark);
+    --bg-color-transparent: var(--bg-transparent-dark);
+    --text-color: var(--text-dark);
+    --accent-color: var(--accent-dark);
+    --accent-color-darken: var(--accent-dark-darken);
+    --info-bg: var(--accent-dark);
+
+    /* Custom select colors */
+    --ss-primary-color: var(--accent-color) !important;
+    --ss-border-color: var(--border-color) !important;
+    --ss-bg-color: var(--bg-color) !important;
+    --ss-font-color: var(--text-color) !important;
+}
+
+body.dark_mixed {
+    --bg-color: var(--bg-mixed);
+    --bg-color-darker: var(--bg-dark);
+    --bg-color-box: var(--bg-box-mixed);
+    --bg-color-transparent: var(--bg-transparent-dark);
+    --text-color: var(--text-dark);
+    --accent-color: var(--accent-dark);
+    --accent-color-darken: var(--accent-dark-darken);
+    --info-bg: var(--accent-dark);
+
+    /* Custom select colors */
+    --ss-primary-color: var(--accent-color) !important;
+    --ss-border-color: var(--border-color) !important;
+    --ss-bg-color: var(--bg-color) !important;
+    --ss-font-color: var(--text-color) !important;
+}
+
+/* Status colors - consistent across all themes */
+body {
+    --success-bg: var(--success);
+    --error-bg: var(--error);
+    --success-text: var(--status-text);
+    --error-text: var(--status-text);
+    --info-text: var(--status-text);
+}
